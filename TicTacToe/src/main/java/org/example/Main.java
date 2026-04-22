@@ -1,31 +1,44 @@
-public class Main{
+import java.util.Random;
 
-    static char[][] board = new char[3][3];
+public class Main {
+
+    static boolean isHumanTurn;
+    static char humanSymbol;
+    static char computerSymbol;
 
     public static void main(String[] args) {
-        initializeBoard();
-        printBoard();
+        tossAndAssignSymbols();
+        displayTossResult();
     }
 
 
-    static void initializeBoard() {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                board[row][col] = '-';
-            }
+    static void tossAndAssignSymbols() {
+        Random rand = new Random();
+        // 0 for Human, 1 for Computer
+        int toss = rand.nextInt(2);
+
+        if (toss == 0) {
+            isHumanTurn = true;
+            humanSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            isHumanTurn = false;
+            humanSymbol = 'O';
+            computerSymbol = 'X';
         }
     }
 
 
-    static void printBoard() {
-        System.out.println("-------------"); // Top border
-        for (int row = 0; row < 3; row++) {
-            System.out.print("| "); // Left border for each row
-            for (int col = 0; col < 3; col++) {
-                System.out.print(board[row][col] + " | ");
-            }
-            System.out.println(); // Move to next line after printing a row
-            System.out.println("-------------"); // Separator line
+    static void displayTossResult() {
+        System.out.println("--- Toss Result ---");
+        if (isHumanTurn) {
+            System.out.println("Human won the toss and starts first!");
+        } else {
+            System.out.println("Computer won the toss and starts first!");
         }
+        System.out.println("Human Symbol: " + humanSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
+        System.out.println("-------------------");
     }
 }
+
